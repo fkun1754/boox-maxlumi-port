@@ -1,0 +1,25 @@
+# Firmware images & proprietary binaries (never commit to Git)
+*.img
+*.simg
+*.upx
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.apk
+*.idsig
+*.jar
+*.dex
+*.odex
+*.vdex
+*.so
+
+# Build & local workspace artifacts
+build/
+out/
+tmp/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+local_secrets*

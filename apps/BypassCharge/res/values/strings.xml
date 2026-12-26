@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bypass Charge</string>
+    <string name="tile_label">Bypass Charge</string>
+    <string name="settings_title">Bypass Charging &amp; Battery Protection</string>
+    <string name="settings_summary">Hardware bypass power for long-term plugged-in use</string>
+    <string name="sub_bypass_on">Bypass ON</string>
+    <string name="sub_protect_fmt">Limit %d%%</string>
+    <string name="sub_off">Off (100%%)</string>
+</resources>

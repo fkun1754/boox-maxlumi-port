@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">旁路供电</string>
+    <string name="tile_label">旁路供电</string>
+    <string name="settings_title">旁路供电与电池保护</string>
+    <string name="settings_summary">长期插电直供主板，防止电池过充鼓包</string>
+    <string name="sub_bypass_on">已开启</string>
+    <string name="sub_protect_fmt">保护 %d%%</string>
+    <string name="sub_off">已关闭</string>
+</resources>

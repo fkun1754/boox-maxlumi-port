@@ -1,12 +1,12 @@
-# BOOX MaxLumi (1st Gen) — BOOX V4.2 (Android 11) Port
+# BOOX MaxLumi (1st Gen) — Firmware Port
 
-将 **BOOX MaxLumi2 V4.2 (Android 11)** 系统完整移植到 **BOOX MaxLumi 一代（SDM636，原厂 Android 10 / V3.5）** 的开源补丁仓库与刷机指南。
+将 **BOOX MaxLumi2** 新版系统移植到 **BOOX MaxLumi 一代（SDM636，原厂 Android 10 / V3.5）** 的开源补丁仓库与刷机指南。
 
 > Built with **LLM + harness** (`agy`).
 
 ## 特性一览 / Features
 
-- **完整 BOOX V4.2 (Android 11) 体验**：`SELinux Enforcing`，保留原厂 V4.2 全套笔记、阅读器与系统特性。
+- **新版 BOOX 系统体验**：`SELinux Enforcing`，保留目标版本全套笔记、阅读器与系统特性。
 - **HDMI-in 视频输入 (`Monitor`) 完整修复与优化**：
   - 开机自动挂接 HDMI Camera HAL (`init.lumi1_hdmi.sh`)，热插拔稳定。
   - 移除 `Monitor.apk` 内置的强制刷新模式与对比度覆盖，统一交由系统墨水屏控制中心管理。
@@ -25,14 +25,17 @@
   - 所有应用与系统功能在**不安装 Magisk App、不授予任何应用 `su` 权限**的状态下均可正常工作。
   - 配套修补版 `boot_magisk_noverity_enforcing_v3.img` 仅用于关闭 `dm-verity` 以及在早期 `init` 阶段挂载硬件兼容脚本与覆盖只读属性。
 
-## 完整镜像下载 / Pre-built Images (v9)
+## 完整镜像下载 / Pre-built Images
 
-由于完整 `system.simg` 约 3.0 GB（超过 GitHub 单文件限制）且包含厂商闭源系统组件，本仓库仅托管开源补丁、脚本与 `BypassCharge` 源码；完整打包镜像托管于网盘镜像：
+由于完整 `system.simg` 约 3.0 GB（超过 GitHub 单文件限制）且包含厂商闭源系统组件，本仓库仅托管开源补丁、脚本与 `BypassCharge` 源码；完整刷机镜像统一托管于 OneDrive 分享目录：
 
-- **镜像包 (`BOOX_MaxLumi_V4.2_Port_v9.zip`, 1.59 GB)**：`[OneDrive 分享链接 — 同步完成后在此填入]`
-  - 内含 `system_lumi2_v42_v9.simg`、`boot_magisk_noverity_enforcing_v3.img`、`SHA256SUMS.txt`、`FLASH_README.md`
+- **OneDrive 镜像目录**：[点击下载镜像（OneDrive）](https://1drv.ms/f/c/fa955b14d368ee98/IgBDSERtpMAhRoCrD8WTiVI4AXACOEvoGTM9qhSnrZshDJA?e=hDB77J)
 
-### SHA-256 校验值
+### 当前版本：BOOX V4.2 (Android 11) — `v9`
+- **压缩包**：`BOOX_MaxLumi_V4.2_Port_v9.zip`（1.59 GB）
+- **内含文件**：`system_lumi2_v42_v9.simg`、`boot_magisk_noverity_enforcing_v3.img`、`SHA256SUMS.txt`、`FLASH_README.md`
+
+#### SHA-256 校验值
 
 ```text
 fbf868dd8f162d55623f40b24e3f91b864a72402a98b94dc2f5966f4aac56121  system_lumi2_v42_v9.simg
@@ -49,7 +52,7 @@ b41326ffd605338a252d702c496c06a111a8fe45ba73255e9ec08e22b2ab6607  BOOX_MaxLumi_V
 
 ### 刷入步骤
 
-1. 解压 `BOOX_MaxLumi_V4.2_Port_v9.zip` 并核对 `SHA256SUMS.txt`。
+1. 从 OneDrive 下载并解压对应版本压缩包（如 `BOOX_MaxLumi_V4.2_Port_v9.zip`），核对 `SHA256SUMS.txt`。
 2. 重启设备进入 Fastboot 模式：
    ```bash
    adb -s <DEVICE_SERIAL> reboot bootloader
@@ -63,7 +66,7 @@ b41326ffd605338a252d702c496c06a111a8fe45ba73255e9ec08e22b2ab6607  BOOX_MaxLumi_V
    ```bash
    fastboot -s <DEVICE_SERIAL> -w
    ```
-   *(若从早期 V4.2 移植版本升级，可跳过 `-w` 保留数据。)*
+   *(若从早期移植版本升级，可跳过 `-w` 保留数据。)*
 5. 重启开机：
    ```bash
    fastboot -s <DEVICE_SERIAL> reboot

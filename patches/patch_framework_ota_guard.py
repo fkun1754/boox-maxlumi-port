@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Apply BOOX MaxLumi (1st Gen) V4.2 framework.jar (classes2.dex) smali patches:
+Apply BOOX MaxLumi (1st Gen) framework.jar (classes2.dex) smali patches:
   1. Exempt com.onyx.android.monitor from ApplicationFreezeHelper (AutoFreeze).
   2. Block RecoverySystem.installPackage(...) so OTA notifications still work
      while accidental OTA installs can never reboot to recovery or damage partitions
